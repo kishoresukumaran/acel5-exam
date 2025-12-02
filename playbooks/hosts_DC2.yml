@@ -1,0 +1,73 @@
+---
+- name: Merge new static route configuration for host1-DC2
+  hosts: host1-DC2
+  tasks:
+    - name: configuring default routes
+      arista.eos.eos_static_routes:
+        config:
+          - vrf: default
+            address_families:
+              - afi: ipv4
+                routes:
+                  - dest: 10.10.20.0/24 
+                    next_hops:
+                      - interface: 10.10.10.1
+        state: merged
+    - name: host1 po1 ip configuration
+      arista.eos.eos_l3_interfaces:
+        config:
+          - name: Port-Channel1
+            ipv4:
+              - address: 10.10.10.11/24
+        state: merged
+- name: Merge new static route configuration for host2-DC2
+  hosts: host2-DC2
+  tasks:
+    - name: configuring default routes
+      arista.eos.eos_static_routes:
+        config:
+          - vrf: default
+            address_families:
+              - afi: ipv4
+                routes:
+                  - dest: 10.10.10.0/24 
+                    next_hops:
+                      - interface: 10.10.20.1
+        state: merged
+    - name: host2 po1 ip configuration
+      arista.eos.eos_l3_interfaces:
+        config:
+          - name: Port-Channel1
+            ipv4:
+              - address: 10.10.20.12/24
+        state: merged
+- name: Common Interface configuration
+  hosts: Hosts_DC2
+  tasks:
+    - name: bundle interfaces into port-channel
+      arista.eos.eos_lag_interfaces:
+        config:
+          - name: Port-Channel1
+            members:
+              - member: Ethernet1
+                mode: "active"
+              - member: Ethernet2
+                mode: "active"
+              - member: Ethernet3
+                mode: "active"
+              - member: Ethernet4
+                mode: "active"
+    - name: making the po1 as router port
+      arista.eos.eos_interfaces:
+        config:
+          - name: Port-Channel1
+            enabled: true
+            mode: layer3
+- name: Save config
+  hosts: host1-DC2, host2-DC2
+  tasks:
+  - name: copy run start
+    arista.eos.command:
+      commands:
+        - 'copy running-config startup-config'
+

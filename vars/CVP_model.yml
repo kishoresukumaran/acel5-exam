@@ -1,0 +1,97 @@
+path: "{{lookup('env','PWD')}}" 
+
+
+CVP_CONFIGLETS:
+  leaf1-DC2_EVPN_underlay: "{{lookup('file','{{path}}/configs/leaf1-DC2/leaf1-DC2_EVPN_underlay.cfg')}}"
+  leaf1-DC2_hosts: "{{lookup('file','{{path}}/configs/leaf1-DC2/leaf1-DC2_hosts.cfg')}}"
+  leaf1-DC2_interface: "{{lookup('file','{{path}}/configs/leaf1-DC2/leaf1-DC2_interface.cfg')}}"
+  leaf1-DC2_VXLAN: "{{lookup('file','{{path}}/configs/leaf1-DC2/leaf1-DC2_VXLAN.cfg')}}"
+  leaf2-DC2_EVPN_underlay: "{{lookup('file','{{path}}/configs/leaf2-DC2/leaf2-DC2_EVPN_underlay.cfg')}}"
+  leaf2-DC2_hosts: "{{lookup('file','{{path}}/configs/leaf2-DC2/leaf2-DC2_hosts.cfg')}}"
+  leaf2-DC2_interface: "{{lookup('file','{{path}}/configs/leaf2-DC2/leaf2-DC2_interface.cfg')}}"
+  leaf2-DC2_VXLAN: "{{lookup('file','{{path}}/configs/leaf2-DC2/leaf2-DC2_VXLAN.cfg')}}"
+  leaf3-DC2_EVPN_underlay: "{{lookup('file','{{path}}/configs/leaf3-DC2/leaf3-DC2_EVPN_underlay.cfg')}}"
+  leaf3-DC2_hosts: "{{lookup('file','{{path}}/configs/leaf3-DC2/leaf3-DC2_hosts.cfg')}}"
+  leaf3-DC2_interface: "{{lookup('file','{{path}}/configs/leaf3-DC2/leaf3-DC2_interface.cfg')}}"
+  leaf3-DC2_VXLAN: "{{lookup('file','{{path}}/configs/leaf3-DC2/leaf3-DC2_VXLAN.cfg')}}"
+  leaf4-DC2_EVPN_underlay: "{{lookup('file','{{path}}/configs/leaf4-DC2/leaf4-DC2_EVPN_underlay.cfg')}}"
+  leaf4-DC2_hosts: "{{lookup('file','{{path}}/configs/leaf4-DC2/leaf4-DC2_hosts.cfg')}}"
+  leaf4-DC2_interface: "{{lookup('file','{{path}}/configs/leaf4-DC2/leaf4-DC2_interface.cfg')}}"
+  leaf4-DC2_VXLAN: "{{lookup('file','{{path}}/configs/leaf4-DC2/leaf4-DC2_VXLAN.cfg')}}"
+  spine1-DC2_EVPN_underlay: "{{lookup('file','{{path}}/configs/spine1-DC2/spine1-DC2_EVPN_underlay.cfg')}}"
+  spine1-DC2_interface: "{{lookup('file','{{path}}/configs/spine1-DC2/spine1-DC2_interface.cfg')}}"
+  spine2-DC2_EVPN_underlay: "{{lookup('file','{{path}}/configs/spine2-DC2/spine2-DC2_EVPN_underlay.cfg')}}"
+  spine2-DC2_interface: "{{lookup('file','{{path}}/configs/spine2-DC2/spine2-DC2_interface.cfg')}}"
+  spine3-DC2_EVPN_underlay: "{{lookup('file','{{path}}/configs/spine3-DC2/spine3-DC2_EVPN_underlay.cfg')}}"
+  spine3-DC2_interface: "{{lookup('file','{{path}}/configs/spine3-DC2/spine3-DC2_interface.cfg')}}"
+
+CVP_DEVICES:
+  - fqdn: 'leaf1-DC2'
+    parentContainerName: 'Leaf-DC2'
+    configlets:
+      - 'ATD-INFRA'
+      - 'leaf1-DC2-BASE'
+      - 'MLAG-Left'
+      - 'leaf1-DC2_EVPN_underlay'
+      - 'leaf1-DC2_hosts'
+      - 'leaf1-DC2_interface'
+      - 'leaf1-DC2_VXLAN'
+  - fqdn: 'leaf2-DC2'
+    parentContainerName: 'Leaf-DC2'
+    configlets:
+      - 'ATD-INFRA'
+      - 'leaf2-DC2-BASE'
+      - 'MLAG-Right'
+      - 'leaf2-DC2_EVPN_underlay'
+      - 'leaf2-DC2_hosts'
+      - 'leaf2-DC2_interface'
+      - 'leaf2-DC2_VXLAN'
+  - fqdn: 'leaf3-DC2'
+    parentContainerName: 'Leaf-DC2'
+    configlets:
+      - 'ATD-INFRA'
+      - 'leaf3-DC2-BASE'
+      - 'MLAG-Left'
+      - 'leaf3-DC2_EVPN_underlay'
+      - 'leaf3-DC2_hosts'
+      - 'leaf3-DC2_interface'
+      - 'leaf3-DC2_VXLAN'
+  - fqdn: 'leaf4-DC2'
+    parentContainerName: 'Leaf-DC2'
+    configlets:
+      - 'ATD-INFRA'
+      - 'leaf4-DC2-BASE'
+      - 'MLAG-Right'
+      - 'leaf4-DC2_EVPN_underlay'
+      - 'leaf4-DC2_hosts'
+      - 'leaf4-DC2_interface'
+      - 'leaf4-DC2_VXLAN'
+  - fqdn: 'spine1-DC2'
+    parentContainerName: 'Spine-DC2'
+    configlets:
+      - 'ATD-INFRA'
+      - 'spine1-DC2-BASE'
+      - 'spine1-DC2_EVPN_underlay'
+      - 'spine1-DC2_interface'
+  - fqdn: 'spine2-DC2'
+    parentContainerName: 'Spine-DC2'
+    configlets:
+      - 'ATD-INFRA'
+      - 'spine2-DC2-BASE'
+      - 'spine2-DC2_EVPN_underlay'
+      - 'spine2-DC2_interface'
+  - fqdn: 'spine3-DC2'
+    parentContainerName: 'Spine-DC2'
+    configlets:
+      - 'ATD-INFRA'
+      - 'spine3-DC2-BASE'
+      - 'spine3-DC2_EVPN_underlay'
+      - 'spine3-DC2_interface'
+# CVP_DEVICES_eBGP:
+#   - fqdn: 'leaf1-DC1'
+#     parentContainerName: 'Left-DC1'
+#     configlets:
+#       - 'ATD-INFRA'
+#       - 'leaf1-DC1-BASE'
+#       - 'MLAG-Left'
+#       - 'eBGP-Underlay-leaf1-DC1'

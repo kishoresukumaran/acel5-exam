@@ -1,0 +1,11 @@
+---
+- name: Playbook for applying configlets to devices via CVP
+  hosts: CVP
+  vars_files:
+    - ../vars/CVP_model.yml
+  tasks:
+    - name: apply configlets to devices
+      arista.cvp.cv_device_v3:
+        devices: "{{ CVP_DEVICES }}"
+        state: present
+        apply_mode: loose
